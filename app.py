@@ -645,11 +645,13 @@ def update_menu(menu_id):
 
 # APPLICATION EXECUTION
 
+# APPLICATION EXECUTION
+
+init_db()
+
 if __name__ == "__main__":
-
-    init_db()
-
-    print("FoodExpress database initialized")
-    print("Starting monolithic Flask application")
-
-    app.run(debug=True, port=5000)
+    app.run(
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", 5000)),
+        debug=False
+    )
